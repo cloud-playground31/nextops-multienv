@@ -1,0 +1,80 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nextops-ui
+  namespace: dev
+  labels:
+    app: nextops-ui
+    env: dev
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nextops-ui
+  template:
+    metadata:
+      labels:
+        app: nextops-ui
+        env: dev
+    spec:
+      containers:
+        - name: nextops-ui
+          image: nextpsacr.azurecr.io/nextops-ui:9d1f7e02d85d8c904a159d447689cb7c20c3ce3d
+
+          ports:
+            - containerPort: 80
+
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nextops-ui
+  namespace: staging
+  labels:
+    app: nextops-ui
+    env: staging
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nextops-ui
+  template:
+    metadata:
+      labels:
+        app: nextops-ui
+        env: staging
+    spec:
+      containers:
+        - name: nextops-ui
+          image: nextpsacr.azurecr.io/nextops-ui:9d1f7e02d85d8c904a159d447689cb7c20c3ce3d
+
+          ports:
+            - containerPort: 80
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nextops-ui
+  namespace: prod
+  labels:
+    app: nextops-ui
+    env: prod
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nextops-ui
+  template:
+    metadata:
+      labels:
+        app: nextops-ui
+        env: prod
+    spec:
+      containers:
+        - name: nextops-ui
+          image: nextpsacr.azurecr.io/nextops-ui:9d1f7e02d85d8c904a159d447689cb7c20c3ce3d
+
+          ports:
+            - containerPort: 80
