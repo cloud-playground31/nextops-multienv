@@ -65,3 +65,6 @@ jobs:
       environment: prod
       image_tag: ${{ needs.build.outputs.image_tag }}
     secrets: inherit
+
+
+    
