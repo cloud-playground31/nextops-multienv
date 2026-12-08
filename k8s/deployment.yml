@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: nextops-ui
-          image: nextpsacr.azurecr.io/nextops-ui:9d1f7e02d85d8c904a159d447689cb7c20c3ce3d
+          image: nextopsacrr.azurecr.io/nextops-ui:d421209426fdf29e2e4b57bddbea03d6fa8da343
 
           ports:
             - containerPort: 80
@@ -47,8 +47,7 @@ spec:
     spec:
       containers:
         - name: nextops-ui
-          image: nextpsacr.azurecr.io/nextops-ui:9d1f7e02d85d8c904a159d447689cb7c20c3ce3d
-
+          image: nextopsacrr.azurecr.io/nextops-ui:d421209426fdf29e2e4b57bddbea03d6fa8da343
           ports:
             - containerPort: 80
 
@@ -74,7 +73,7 @@ spec:
     spec:
       containers:
         - name: nextops-ui
-          image: nextpsacr.azurecr.io/nextops-ui:9d1f7e02d85d8c904a159d447689cb7c20c3ce3d
+          image: nextopsacrr.azurecr.io/nextops-ui:d421209426fdf29e2e4b57bddbea03d6fa8da343
 
           ports:
             - containerPort: 80
