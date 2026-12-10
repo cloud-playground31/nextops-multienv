@@ -1,4 +1,4 @@
-name: NextOps Pipeline
+name: NextOps CI-Pipeline
 
 on:
   pull_request:
@@ -39,32 +39,23 @@ jobs:
           az acr login --name ${{ vars.ACR_NAME }}
           docker push ${{ vars.ACR_NAME }}.azurecr.io/${{ env.IMAGE_NAME }}:${{ github.sha }}
 
-  deploy-dev:
+  update-gitops-dev:
     if: github.event_name == 'push'
     needs: build
-    uses: ./.github/workflows/deploy.yml
-    with:
-      environment: dev
-      image_tag: ${{ needs.build.outputs.image_tag }}
-    secrets: inherit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout GitOps repo
+        uses: actions/checkout@v5.0.0
+        with:
+          repository: cloud-playground31/nextops-gitops
+          token: ${{ secrets.GITOPS_PAT }}
+          ref: main
 
-  deploy-staging:
-    if: github.event_name == 'push'
-    needs: [build, deploy-dev]
-    uses: ./.github/workflows/deploy.yml
-    with:
-      environment: staging
-      image_tag: ${{ needs.build.outputs.image_tag }}
-    secrets: inherit
-
-  deploy-prod:
-    if: github.event_name == 'push'
-    needs: [build, deploy-staging]
-    uses: ./.github/workflows/deploy.yml
-    with:
-      environment: prod
-      image_tag: ${{ needs.build.outputs.image_tag }}
-    secrets: inherit
-
-
-    
+      - name: Update dev image tag
+        run: |
+          sed -i "s|newTag: .*|newTag: ${{ needs.build.outputs.image_tag }}|" apps/nextops-ui/overlays/dev/kustomization.yml
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add .
+          git commit -m "dev: update image tag to ${{ needs.build.outputs.image_tag }}"
+          git push
